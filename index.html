@@ -1,0 +1,1814 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<meta name="theme-color" content="#090909">
+
+<title>ASSUME ✦</title>
+
+<style>
+*{
+    box-sizing:border-box;
+    margin:0;
+    padding:0;
+}
+
+:root{
+    --bg:#090909;
+    --card:#121212;
+    --border:#292929;
+    --text:#f5f5f5;
+    --muted:#969696;
+}
+
+body{
+    background:var(--bg);
+    color:var(--text);
+    font-family:Arial,Helvetica,sans-serif;
+    min-height:100vh;
+}
+
+button,input,textarea,select{
+    font:inherit;
+}
+
+button{
+    cursor:pointer;
+}
+
+.hidden{
+    display:none!important;
+}
+
+.app{
+    min-height:100vh;
+    padding-bottom:90px;
+}
+
+/* HEADER */
+.header{
+    position:sticky;
+    top:0;
+    z-index:50;
+    background:rgba(9,9,9,.94);
+    backdrop-filter:blur(15px);
+    border-bottom:1px solid var(--border);
+    padding:13px 16px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+}
+
+.user-mini{
+    display:flex;
+    align-items:center;
+    gap:10px;
+}
+
+.avatar{
+    width:42px;
+    height:42px;
+    border-radius:50%;
+    background:#252525;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    overflow:hidden;
+    font-weight:bold;
+}
+
+.avatar img{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+}
+
+.user-mini-name{
+    font-size:14px;
+    font-weight:bold;
+}
+
+.user-mini-status{
+    font-size:11px;
+    color:var(--muted);
+    margin-top:3px;
+}
+
+/* MAIN */
+.container{
+    width:100%;
+    max-width:900px;
+    margin:auto;
+    padding:20px 15px;
+}
+
+.page{
+    display:none;
+}
+
+.page.active{
+    display:block;
+}
+
+h1{
+    font-size:27px;
+    margin-bottom:6px;
+}
+
+h2{
+    font-size:20px;
+}
+
+h3{
+    font-size:16px;
+}
+
+.subtitle{
+    color:var(--muted);
+    font-size:13px;
+    line-height:1.5;
+}
+
+/* CARDS */
+.card{
+    background:var(--card);
+    border:1px solid var(--border);
+    border-radius:18px;
+    padding:17px;
+    margin-bottom:15px;
+}
+
+.card-title{
+    font-size:12px;
+    text-transform:uppercase;
+    letter-spacing:1px;
+    color:var(--muted);
+    margin-bottom:10px;
+}
+
+.big-card{
+    padding:22px;
+}
+
+.quick{
+    display:grid;
+    grid-template-columns:repeat(2,1fr);
+    gap:10px;
+}
+
+.quick button{
+    text-align:left;
+    min-height:90px;
+}
+
+.quick strong{
+    display:block;
+    margin-bottom:7px;
+}
+
+.quick span{
+    font-size:11px;
+    color:#999;
+}
+
+/* ITEMS */
+.item-card{
+    background:#101010;
+    border:1px solid var(--border);
+    padding:13px;
+    border-radius:13px;
+    margin-bottom:8px;
+}
+
+.item-top{
+    display:flex;
+    justify-content:space-between;
+    gap:10px;
+}
+
+.item-text{
+    font-size:14px;
+    line-height:1.5;
+}
+
+.item-actions{
+    display:flex;
+    gap:6px;
+    margin-top:10px;
+    flex-wrap:wrap;
+}
+
+.checkbox{
+    width:18px;
+    height:18px;
+}
+
+/* BUTTONS */
+.btn{
+    border:0;
+    border-radius:12px;
+    padding:11px 15px;
+    background:#252525;
+    color:white;
+    transition:.2s;
+    text-decoration:none;
+    display:inline-block;
+    text-align:center;
+}
+
+.btn:hover{
+    background:#333;
+}
+
+.btn-primary{
+    background:white;
+    color:black;
+    font-weight:bold;
+}
+
+.btn-danger{
+    background:#3a1717;
+    color:#ff7777;
+}
+
+.btn-small{
+    padding:7px 10px;
+    font-size:12px;
+}
+
+/* INPUTS */
+.input,
+textarea,
+select{
+    width:100%;
+    background:#0c0c0c;
+    color:white;
+    border:1px solid var(--border);
+    border-radius:12px;
+    padding:12px;
+    outline:none;
+}
+
+textarea{
+    min-height:110px;
+    resize:vertical;
+}
+
+.input:focus,
+textarea:focus,
+select:focus{
+    border-color:#666;
+}
+
+label{
+    display:block;
+    font-size:12px;
+    color:#aaa;
+    margin-bottom:6px;
+}
+
+.form-group{
+    margin-bottom:14px;
+}
+
+/* PINTEREST DESIRES GRID */
+.pinterest-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fill, minmax(200px, 1fr));
+    gap:12px;
+    margin-top:12px;
+}
+
+.pinterest-card{
+    background:#151515;
+    border:1px solid var(--border);
+    border-radius:16px;
+    overflow:hidden;
+    display:flex;
+    flex-direction:column;
+    transition:transform .2s;
+}
+
+.pinterest-card:hover{
+    transform:translateY(-3px);
+}
+
+.pinterest-img{
+    width:100%;
+    height:160px;
+    object-fit:cover;
+    background:#222;
+}
+
+.pinterest-content{
+    padding:12px;
+    display:flex;
+    flex-direction:column;
+    gap:6px;
+    flex:1;
+}
+
+.pinterest-title{
+    font-size:14px;
+    font-weight:bold;
+}
+
+.pinterest-desc{
+    font-size:12px;
+    color:var(--muted);
+    line-height:1.4;
+    flex:1;
+}
+
+/* SUBLIMINAL CARDS */
+.sub-card{
+    background:#111;
+    border:1px solid var(--border);
+    border-radius:16px;
+    overflow:hidden;
+    margin-bottom:13px;
+}
+
+.cover{
+    width:100%;
+    height:150px;
+    object-fit:cover;
+    background:#222;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:30px;
+    font-weight:bold;
+}
+
+.sub-body{
+    padding:14px;
+}
+
+.sub-meta{
+    color:#888;
+    font-size:11px;
+    margin:6px 0 12px;
+}
+
+/* BOTTOM NAV */
+.bottom-nav{
+    position:fixed;
+    z-index:100;
+    bottom:0;
+    left:0;
+    right:0;
+    background:rgba(15,15,15,.97);
+    border-top:1px solid var(--border);
+    display:flex;
+    justify-content:center;
+}
+
+.nav-inner{
+    width:100%;
+    max-width:800px;
+    display:flex;
+    justify-content:space-around;
+}
+
+.nav-btn{
+    flex:1;
+    border:0;
+    background:none;
+    color:#777;
+    padding:10px 2px;
+    font-size:8px;
+}
+
+.nav-btn.active{
+    color:white;
+}
+
+.nav-icon{
+    font-size:17px;
+    margin-bottom:3px;
+}
+
+/* CHAT WHATSAPP STYLE */
+.chat-list-item{
+    display:flex;
+    align-items:center;
+    gap:12px;
+    padding:12px;
+    background:#121212;
+    border:1px solid var(--border);
+    border-radius:14px;
+    margin-bottom:8px;
+    cursor:pointer;
+    transition:.2s;
+}
+.chat-list-item:hover{
+    background:#1a1a1a;
+}
+.chat-avatar{
+    width:50px;
+    height:50px;
+    border-radius:50%;
+    background:#222;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    overflow:hidden;
+    font-weight:bold;
+    font-size:18px;
+    flex-shrink:0;
+}
+.chat-avatar img{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+}
+.chat-info{
+    flex:1;
+    min-width:0;
+}
+.chat-name{
+    font-size:15px;
+    font-weight:bold;
+    margin-bottom:4px;
+}
+.chat-preview{
+    font-size:12px;
+    color:var(--muted);
+    white-space:nowrap;
+    overflow:hidden;
+    text-overflow:ellipsis;
+}
+
+.chat-room{
+    display:flex;
+    flex-direction:column;
+    height:500px;
+    background:#0b0b0b;
+    border:1px solid var(--border);
+    border-radius:14px;
+    overflow:hidden;
+}
+.chat-room-header{
+    padding:12px 16px;
+    background:#161616;
+    border-bottom:1px solid var(--border);
+    display:flex;
+    align-items:center;
+    gap:10px;
+}
+.chat-messages{
+    flex:1;
+    overflow-y:auto;
+    padding:12px;
+    display:flex;
+    flex-direction:column;
+    gap:8px;
+}
+.message{
+    max-width:80%;
+    padding:10px 14px;
+    border-radius:14px;
+    line-height:1.4;
+    font-size:13px;
+}
+.message.user{
+    margin-left:auto;
+    background:#eee;
+    color:#111;
+}
+.message.ai{
+    margin-right:auto;
+    background:#222;
+    color:#eee;
+}
+.chat-input-bar{
+    padding:10px;
+    background:#161616;
+    border-top:1px solid var(--border);
+    display:flex;
+    gap:8px;
+}
+
+/* PROFILE */
+.profile-header{
+    display:flex;
+    align-items:center;
+    gap:15px;
+}
+
+.profile-avatar{
+    width:85px;
+    height:85px;
+    border-radius:50%;
+    background:#222;
+    overflow:hidden;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:30px;
+    font-weight:bold;
+}
+
+.profile-avatar img{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+}
+
+/* NOTIFICATION */
+.notification{
+    background:#171717;
+    border:1px solid var(--border);
+    padding:12px;
+    border-radius:13px;
+    margin-bottom:8px;
+}
+
+.status{
+    font-size:11px;
+    margin-top:6px;
+}
+
+hr{
+    border:0;
+    border-top:1px solid var(--border);
+    margin:17px 0;
+}
+</style>
+</head>
+
+<body>
+
+<div class="app">
+
+<header class="header">
+<div class="user-mini">
+<div class="avatar" id="headerAvatar">A</div>
+<div>
+<div class="user-mini-name" id="headerName">Meu Perfil</div>
+<div class="user-mini-status">ASSUME ✦</div>
+</div>
+</div>
+<button class="btn btn-small" onclick="openPage('profile')">Perfil</button>
+</header>
+
+<main class="container">
+
+<!-- 1. INÍCIO -->
+<section id="page-home" class="page active">
+<div class="big-card card">
+<div class="card-title">Início</div>
+<h1 id="homeTitle">Tudo começa dentro.</h1>
+<p class="subtitle">Áreas totalmente separadas e independentes: Afirmações, Subliminares, Chat de conversa com personagens IA, Livros e Desejos.</p>
+</div>
+
+<div class="card">
+<div class="card-title">Ações rápidas</div>
+<div class="quick">
+<button class="btn" onclick="openPage('affirmations')">
+<strong>✦ Afirmações</strong>
+<span>Categorias, horários e notificações independentes</span>
+</button>
+<button class="btn" onclick="openPage('subliminals')">
+<strong>♫ Subliminares</strong>
+<span>Criação, IA de afirmações exclusivas e voz real</span>
+</button>
+<button class="btn" onclick="openPage('chat')">
+<strong>💬 Chat de conversa</strong>
+<span>Lista de personagens IA estilo WhatsApp</span>
+</button>
+<button class="btn" onclick="openPage('book')">
+<strong>📚 Livro</strong>
+<span>Biblioteca pública oficial</span>
+</button>
+</div>
+</div>
+</section>
+
+<!-- 2. AFIRMAÇÕES -->
+<section id="page-affirmations" class="page">
+<h1>Afirmações</h1>
+<p class="subtitle">Área independente. Crie, organize por categorias, defina horários e receba notificações sem misturar com subliminares.</p>
+<br>
+
+<div class="card">
+<div class="card-title">Nova Afirmação</div>
+<div class="form-group">
+<label>Categoria (Ex: Amor, Dinheiro, Saúde...)</label>
+<input id="affCategory" class="input" placeholder="Geral">
+</div>
+<div class="form-group">
+<label>Texto da Afirmação</label>
+<textarea id="affText" class="input" placeholder="Eu sou próspero e abundante..."></textarea>
+</div>
+<button class="btn btn-primary" onclick="createIndependentAffirmation()">Salvar Afirmação</button>
+</div>
+
+<div class="card">
+<div class="card-title">Lembretes & Notificações</div>
+<div class="form-group">
+<label>Horário da Notificação</label>
+<input type="time" id="affNotifTime" class="input">
+</div>
+<div class="form-group">
+<label>Escolher Afirmação Cadastrada</label>
+<select id="affNotifSelect" class="input"></select>
+</div>
+<button class="btn btn-primary" onclick="addAffNotification()">Agendar Lembrete</button>
+<br><br>
+<div id="affNotificationList"></div>
+</div>
+
+<div class="card">
+<div class="card-title">Minhas Afirmações Salvas</div>
+<input class="input" id="affSearch" placeholder="Pesquisar nas afirmações..." oninput="renderIndependentAffirmations()">
+<br>
+<div id="independentAffirmationList"></div>
+</div>
+</section>
+
+<!-- 3. SUBLIMINARES -->
+<section id="page-subliminals" class="page">
+<div style="display:flex;justify-content:space-between;gap:10px;align-items:center">
+<div>
+<h1>Subliminares</h1>
+<p class="subtitle">Área dedicada exclusivamente aos subliminares. Suas afirmações aqui são geradas e usadas unicamente para esta finalidade.</p>
+</div>
+<button class="btn btn-primary" onclick="resetSubliminalForm()">+ Novo Subliminal</button>
+</div>
+<br>
+
+<div class="card" id="subliminalCreationCard">
+<div class="card-title">Criar Novo Subliminal</div>
+
+<div class="form-group">
+<label>Nome do Subliminal</label>
+<input id="subTitle" class="input" placeholder="Ex: Prosperidade Absoluta">
+</div>
+
+<div class="form-group">
+<label>Capa do Subliminal (Opcional)</label>
+<input id="subCover" type="file" accept="image/*" class="input">
+</div>
+
+<hr>
+
+<div class="card-title">Geração IA Exclusiva para este Subliminal</div>
+<div class="form-group">
+<label>Tema das Afirmações do Subliminal</label>
+<input id="subThemeInput" class="input" placeholder="Ex: Riqueza ilimitada, Paz interior...">
+</div>
+<div class="form-group">
+<label>Quantidade de Afirmações (1 até 3.000.000)</label>
+<input type="number" id="subCountInput" class="input" min="1" max="3000000" value="10">
+</div>
+<button class="btn btn-primary btn-small" onclick="generateSubliminalAffirmations()">Gerar Afirmações Exclusivas</button>
+
+<br><br>
+<div class="card-title">Selecionar Afirmações para este Áudio</div>
+<div id="subAffListContainer" style="max-height:180px;overflow:auto;border:1px solid #292929;border-radius:12px;padding:8px;margin-bottom:14px;">
+<p class="subtitle">Nenhuma afirmação gerada ainda para este subliminal.</p>
+</div>
+<button class="btn btn-small" onclick="addSubliminalManualText()">+ Adicionar frase manual</button>
+
+<hr>
+
+<div class="card-title">Voz e Ajustes</div>
+<div class="form-group">
+<label>Tipo de Voz</label>
+<select id="voiceSourceType" class="input" onchange="voiceSourceChanged()">
+<option value="ai">Voz Sintetizada da IA (Real)</option>
+<option value="record">Gravar minha própria voz</option>
+</select>
+</div>
+
+<div id="aiVoiceConfigBox">
+<div class="form-group">
+<label>Selecione a Voz</label>
+<select id="voiceSelect" class="input"></select>
+<br><br>
+<button class="btn btn-small" onclick="testVoice()">🔊 Testar Voz</button>
+</div>
+</div>
+
+<div id="recordVoiceConfigBox" class="form-group hidden">
+<label>Gravar sua própria voz no aplicativo</label>
+<div style="display:flex;gap:10px;align-items:center;margin-top:8px;">
+<button type="button" class="btn btn-primary btn-small" id="recordBtn" onclick="toggleRecording()">● Iniciar Gravação</button>
+<span id="recordStatus" class="subtitle">Pronto para gravar</span>
+</div>
+<audio id="recordedAudioPreview" controls class="hidden" style="width:100%;margin-top:10px;"></audio>
+</div>
+
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px;">
+<div class="form-group">
+<label>Volume da Voz (0 a 1)</label>
+<input type="number" id="subVoiceVol" class="input" value="1" step="0.1" min="0" max="1">
+</div>
+<div class="form-group">
+<label>Velocidade da Voz</label>
+<input type="number" id="subVoiceRate" class="input" value="1" step="0.1" min="0.5" max="2">
+</div>
+</div>
+
+<hr>
+
+<div class="card-title">Som de Fundo</div>
+<div class="form-group">
+<label>Selecionar arquivo de áudio dos arquivos do celular</label>
+<input id="deviceAudioFile" type="file" accept="audio/*" class="input">
+</div>
+
+<div class="form-group">
+<label>☑ Reproduzir em loop</label>
+<input id="subLoop" type="checkbox" checked>
+</div>
+
+<div class="form-group">
+<button class="btn btn-primary btn-small" onclick="previewSubliminalAudio()">▶ Ouvir Prévia do Subliminal</button>
+</div>
+
+<button class="btn btn-primary" style="width:100%;margin-top:10px;" onclick="saveSubliminal()">Salvar e Gerar Subliminal</button>
+<p id="audioGenerationStatus" class="status"></p>
+</div>
+
+<hr>
+<h2>Meus Subliminais Salvos</h2>
+<br>
+<div id="subliminalList"></div>
+</section>
+
+<!-- 4. CHAT DE CONVERSA -->
+<section id="page-chat" class="page">
+<div id="chatListView">
+<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
+<div>
+<h1>Chat de conversa</h1>
+<p class="subtitle">Converse com personagens e IAs personalizados. Escolha uma conversa abaixo ou crie um novo personagem.</p>
+</div>
+<button class="btn btn-primary" onclick="openCharacterModal()">+ Adicionar</button>
+</div>
+
+<div class="card">
+<input class="input" id="chatSearchInput" placeholder="Pesquisar conversas..." oninput="renderChatList()">
+<br>
+<div id="chatListContainer"></div>
+</div>
+</div>
+
+<div id="chatRoomView" class="hidden">
+<div class="chat-room">
+<div class="chat-room-header">
+<button class="btn btn-small" onclick="backToChatList()">← Voltar</button>
+<div class="chat-avatar" id="roomHeaderAvatar" style="width:36px;height:36px;font-size:14px;">A</div>
+<div style="flex:1;min-width:0;">
+<div class="chat-name" id="roomHeaderName" style="margin:0;font-size:14px;">Nome</div>
+<div style="font-size:10px;color:var(--muted);" id="roomHeaderPersonality">Personalidade</div>
+</div>
+<button class="btn btn-small btn-danger" onclick="deleteCurrentCharacter()">Apagar Personagem</button>
+</div>
+<div class="chat-messages" id="roomMessages"></div>
+<div class="chat-input-bar">
+<input id="roomInput" class="input" placeholder="Digite uma mensagem..." onkeydown="if(event.key==='Enter')sendMessageToCharacter()">
+<button class="btn btn-primary" onclick="sendMessageToCharacter()">Enviar</button>
+</div>
+</div>
+</div>
+
+<!-- Modal / Card para Adicionar/Editar Personagem dentro do Módulo de Chat -->
+<div id="characterModal" class="card hidden" style="border:1px solid #666;margin-top:15px;">
+<div class="card-title" id="modalTitleText">Adicionar Novo Personagem / IA</div>
+<div class="form-group">
+<label>Nome da pessoa/personagem</label>
+<input id="charName" class="input" placeholder="Ex: Melhor amigo, Amor, Meu Eu Futuro...">
+</div>
+<div class="form-group">
+<label>Foto / Avatar opcional</label>
+<input id="charPhoto" type="file" accept="image/*" class="input">
+</div>
+<div class="form-group">
+<label>Personalidade / Maneira de falar</label>
+<textarea id="charPersonality" class="input" placeholder="Ex: Carinhoso, motivador, fala de forma acolhedora e usa emojis..."></textarea>
+</div>
+<div class="form-group">
+<label>Tom de voz / texto e características</label>
+<input id="charTone" class="input" placeholder="Ex: Calmo, direto, inspirador">
+</div>
+<div class="form-group">
+<label>Informações que a IA deve considerar sobre o personagem</label>
+<textarea id="charInfo" class="input" placeholder="Ex: Conhece todos os meus objetivos e me apoia incondicionalmente..."></textarea>
+</div>
+<div style="display:flex;gap:10px;">
+<button class="btn btn-primary" onclick="saveCharacter()">Salvar Personagem</button>
+<button class="btn" onclick="closeCharacterModal()">Cancelar</button>
+</div>
+</div>
+</section>
+
+<!-- 5. LIVRO -->
+<section id="page-book" class="page">
+<div style="display:flex;justify-content:space-between;align-items:center;">
+<div>
+<h1>Biblioteca de Livros 📚</h1>
+<p class="subtitle">Leitura dos livros publicados pelo criador do aplicativo.</p>
+</div>
+<button class="btn btn-small" onclick="toggleAdminPanel()">Painel Admin</button>
+</div>
+<br>
+
+<div class="card hidden" id="adminBookPanel" style="border:1px dashed #555;">
+<div class="card-title" style="color:#ffcc00;">Área Administrativa (Criador Autorizado)</div>
+<div class="form-group">
+<label>Título do Livro</label>
+<input id="adminBookTitle" class="input" placeholder="Ex: O Poder da Consciência">
+</div>
+<div class="form-group">
+<label>Capa (URL ou Imagem)</label>
+<input id="adminBookCover" type="file" accept="image/*" class="input">
+</div>
+<div class="form-group">
+<label>Conteúdo / Texto Completo do Livro</label>
+<textarea id="adminBookContent" class="input" placeholder="Cole o conteúdo do livro aqui..."></textarea>
+</div>
+<button class="btn btn-primary" onclick="publishAdminBook()">Publicar Livro</button>
+</div>
+
+<div class="card">
+<div class="card-title">Livros Disponíveis</div>
+<div id="booksList">
+<p class="subtitle">Nenhum livro publicado no momento.</p>
+</div>
+</div>
+</section>
+
+<!-- 6. PERFIL -->
+<section id="page-profile" class="page">
+<h1>Meu Perfil</h1>
+<br>
+<div class="card">
+<div class="profile-header">
+<div class="profile-avatar" id="profileAvatar" onclick="document.getElementById('profilePhoto').click()">A</div>
+<div>
+<h2 id="profileName">Meu Perfil</h2>
+<p id="profileUsername" class="subtitle">@usuario</p>
+</div>
+</div>
+<input id="profilePhoto" type="file" accept="image/*" class="hidden" onchange="changeProfilePhoto(event)">
+<br>
+<button class="btn" onclick="document.getElementById('profilePhoto').click()">Alterar foto</button>
+</div>
+
+<div class="card">
+<div class="form-group">
+<label>Nome</label>
+<input id="profileNameInput" class="input">
+</div>
+<div class="form-group">
+<label>@usuário</label>
+<input id="profileUsernameInput" class="input">
+</div>
+<button class="btn btn-primary" onclick="saveProfile()">Salvar perfil</button>
+</div>
+
+<!-- DESEJOS -->
+<div class="card">
+<div class="card-title">Desejos</div>
+<p class="subtitle" style="margin-bottom:12px;">Guarde tudo que deseja no painel de inspiração.</p>
+<div class="form-group">
+<label>Foto do Desejo</label>
+<input id="desirePhotoInput" type="file" accept="image/*" class="input">
+</div>
+<div class="form-group">
+<label>Nome do Desejo</label>
+<input id="desireTitleInput" class="input" placeholder="Ex: Minha viagem dos sonhos">
+</div>
+<div class="form-group">
+<label>Texto descrevendo o que deseja</label>
+<textarea id="desireDescInput" class="input" placeholder="Descreva seu desejo detalhadamente..."></textarea>
+</div>
+<button class="btn btn-primary" onclick="saveDesire()">Adicionar Desejo</button>
+<br>
+<div id="desiresList"></div>
+</div>
+</section>
+
+</main>
+
+<!-- MINI PLAYER FIXO GLOBAL DE SUBLIMINAL -->
+<div id="miniPlayer" class="hidden" style="position:fixed;bottom:54px;left:0;right:0;background:#171717;border-top:1px solid #333;padding:10px 14px;z-index:90;">
+<div style="display:flex;align-items:center;gap:10px">
+<div id="miniCover" style="width:45px;height:45px;background:#292929;border-radius:8px;display:flex;align-items:center;justify-content:center;overflow:hidden;">♫</div>
+<div style="flex:1">
+<strong id="miniTitle" style="font-size:12px">Subliminal</strong>
+<div id="miniStatus" style="font-size:10px;color:#888;margin-top:3px">Pausado</div>
+</div>
+<button class="btn btn-small" onclick="toggleCurrentAudio()">▶/Ⅱ</button>
+</div>
+</div>
+
+<!-- BARRA INFERIOR -->
+<nav class="bottom-nav">
+<div class="nav-inner">
+<button class="nav-btn active" onclick="openPage('home',this)"><div class="nav-icon">⌂</div>Início</button>
+<button class="nav-btn" onclick="openPage('affirmations',this)"><div class="nav-icon">✦</div>Afirmações</button>
+<button class="nav-btn" onclick="openPage('subliminals',this)"><div class="nav-icon">♫</div>Subliminares</button>
+<button class="nav-btn" onclick="openPage('chat',this)"><div class="nav-icon">💬</div>Chat</button>
+<button class="nav-btn" onclick="openPage('book',this)"><div class="nav-icon">📚</div>Livro</button>
+<button class="nav-btn" onclick="openPage('profile',this)"><div class="nav-icon">●</div>Perfil</button>
+</div>
+</nav>
+
+</div>
+
+<script>
+const state = {
+    profile: { name: "Meu Perfil", username: "usuario", photo: null },
+    affirmations: [],
+    subliminals: [],
+    characters: [
+        { id: 1, name: "❤️ Amor", personality: "Carinhoso, motivador, fala de forma afetuosa e usa emojis.", tone: "Doce e acolhedor", info: "Me apoia em tudo e me ama profundamente.", photo: null, messages: [{sender:'ai', text:'Olá meu amor! Como está sendo o seu dia?'}] },
+        { id: 2, name: "🖤 Melhor amigo", personality: "Divertido, leal, parceiro para todas as horas.", tone: "Descontraído", info: "Conhece todas as minhas piadas e me incentiva a crescer.", photo: null, messages: [{sender:'ai', text:'E aí! Bora conquistar o mundo hoje?'}] },
+        { id: 3, name: "✨ Minha versão futura", personality: "Sábio, calmo, bem-sucedido, fala com absoluta certeza da vitória.", tone: "Inspirador", info: "Já alcançou todos os meus sonhos e me guia com sabedoria.", photo: null, messages: [{sender:'ai', text:'Tudo o que você deseja já é real para mim. Confie no processo.'}] }
+    ],
+    books: [],
+    notifications: [],
+    desires: [],
+    currentSub: null,
+    currentChatId: null
+};
+
+function saveState(){
+    localStorage.setItem("assumeStateStrict", JSON.stringify(state));
+}
+
+function loadState(){
+    try{
+        const saved = localStorage.getItem("assumeStateStrict");
+        if(saved){ Object.assign(state, JSON.parse(saved)); }
+    }catch(e){ console.log(e); }
+}
+
+// CORREÇÃO DA NAVEGAÇÃO ENTRE MÓDULOS
+function openPage(page, button){
+    document.querySelectorAll(".page").forEach(p => p.classList.remove("active"));
+    const target = document.getElementById("page-" + page);
+    if(target) target.classList.add("active");
+
+    if(button){
+        document.querySelectorAll(".nav-btn").forEach(b => b.classList.remove("active"));
+        button.classList.add("active");
+    } else {
+        const mapping = { home:0, affirmations:1, subliminals:2, chat:3, book:4, profile:5 };
+        const idx = mapping[page];
+        const btns = document.querySelectorAll(".bottom-nav .nav-btn");
+        if(idx !== undefined && btns[idx]){
+            document.querySelectorAll(".nav-btn").forEach(b => b.classList.remove("active"));
+            btns[idx].classList.add("active");
+        }
+    }
+
+    window.scrollTo({ top: 0, behavior: 'instant' });
+}
+
+
+// ==========================================
+// MÓDULO DE AFIRMAÇÕES
+// ==========================================
+function createIndependentAffirmation(){
+    const catInput = document.getElementById("affCategory");
+    const textInput = document.getElementById("affText");
+    const category = catInput.value.trim() || "Geral";
+    const text = textInput.value.trim();
+    if(!text){ alert("Escreva a afirmação."); return; }
+
+    if(!state.affirmations) state.affirmations = [];
+    state.affirmations.unshift({ id: Date.now(), category, text });
+    saveState();
+    renderIndependentAffirmations();
+    textInput.value = "";
+    alert("Afirmação salva com sucesso!");
+}
+
+function renderIndependentAffirmations(){
+    const list = document.getElementById("independentAffirmationList");
+    if(!list) return;
+    const search = (document.getElementById("affSearch")?.value || "").toLowerCase();
+    list.innerHTML = "";
+    const filtered = (state.affirmations || []).filter(a => a.text.toLowerCase().includes(search) || a.category.toLowerCase().includes(search));
+
+    if(!filtered.length){
+        list.innerHTML = `<p class="subtitle">Nenhuma afirmação cadastrada nesta área.</p>`;
+        renderAffNotifications();
+        return;
+    }
+
+    filtered.forEach(item => {
+        const div = document.createElement("div");
+        div.className = "item-card";
+        div.innerHTML = `
+            <div class="item-top">
+                <div>
+                    <span style="font-size:10px;text-transform:uppercase;color:#888;letter-spacing:1px">[${escapeHTML(item.category)}]</span>
+                    <div class="item-text" style="margin-top:4px;">${escapeHTML(item.text)}</div>
+                </div>
+            </div>
+            <div class="item-actions">
+                <button class="btn btn-small btn-danger" onclick="deleteIndependentAffirmation(${item.id})">Apagar</button>
+            </div>
+        `;
+        list.appendChild(div);
+    });
+    renderAffNotifications();
+}
+
+function deleteIndependentAffirmation(id){
+    if(!confirm("Apagar esta afirmação?")) return;
+    state.affirmations = state.affirmations.filter(a => a.id !== id);
+    saveState();
+    renderIndependentAffirmations();
+}
+
+function renderAffNotifications(){
+    const select = document.getElementById("affNotifSelect");
+    if(!select) return;
+    select.innerHTML = "";
+    if(!state.affirmations || !state.affirmations.length){
+        select.innerHTML = `<option value="">Nenhuma afirmação disponível</option>`;
+        return;
+    }
+    state.affirmations.forEach(a => {
+        const opt = document.createElement("option");
+        opt.value = a.text;
+        opt.textContent = `[${a.category}] ${a.text}`;
+        select.appendChild(opt);
+    });
+
+    const box = document.getElementById("affNotificationList");
+    if(!box) return;
+    box.innerHTML = "";
+    if(!state.notifications || !state.notifications.length){
+        box.innerHTML = `<p class="subtitle">Nenhum lembrete configurado.</p>`;
+        return;
+    }
+    state.notifications.forEach(n => {
+        const div = document.createElement("div");
+        div.className = "notification";
+        div.innerHTML = `
+            <strong>${escapeHTML(n.text)}</strong>
+            <div style="color:#888;font-size:11px;margin-top:5px">Horário: ${n.time}</div>
+            <br>
+            <button class="btn btn-small btn-danger" onclick="deleteAffNotification(${n.id})">Apagar Lembrete</button>
+        `;
+        box.appendChild(div);
+    });
+}
+
+function addAffNotification(){
+    const time = document.getElementById("affNotifTime").value;
+    const select = document.getElementById("affNotifSelect");
+    const text = select ? select.value : "";
+    if(!time){ alert("Escolha o horário."); return; }
+    if(!text){ alert("Selecione uma afirmação."); return; }
+
+    if(!state.notifications) state.notifications = [];
+    state.notifications.push({ id: Date.now(), time, text });
+    saveState();
+    renderAffNotifications();
+    alert("Lembrete agendado com sucesso!");
+}
+
+function deleteAffNotification(id){
+    state.notifications = state.notifications.filter(n => n.id !== id);
+    saveState();
+    renderAffNotifications();
+}
+
+
+// ==========================================
+// MÓDULO DE SUBLIMINARES
+// ==========================================
+let tempSubAffirmations = [];
+
+function generateSubliminalAffirmations(){
+    const theme = document.getElementById("subThemeInput").value.trim() || "estado desejado";
+    const count = parseInt(document.getElementById("subCountInput").value) || 10;
+    const actualCount = Math.max(1, Math.min(3000000, count));
+
+    tempSubAffirmations = [];
+    for(let i = 1; i <= actualCount; i++){
+        tempSubAffirmations.push(`Manifesto com facilidade ${theme} - ${i}.`);
+    }
+    renderSubAffListContainer();
+    alert(actualCount.toLocaleString() + " afirmações geradas exclusivamente para este subliminal!");
+}
+
+function addSubliminalManualText(){
+    const txt = prompt("Digite a frase personalizada para este subliminal:");
+    if(txt && txt.trim()){
+        tempSubAffirmations.push(txt.trim());
+        renderSubAffListContainer();
+    }
+}
+
+function renderSubAffListContainer(){
+    const container = document.getElementById("subAffListContainer");
+    if(!container) return;
+    container.innerHTML = "";
+    if(!tempSubAffirmations.length){
+        container.innerHTML = `<p class="subtitle">Nenhuma afirmação gerada para este subliminal.</p>`;
+        return;
+    }
+    tempSubAffirmations.forEach((text, idx) => {
+        const div = document.createElement("div");
+        div.style.display = "flex";
+        div.style.alignItems = "center";
+        div.style.justifyContent = "space-between";
+        div.style.marginBottom = "6px";
+        div.innerHTML = `
+            <span style="font-size:13px;flex:1;padding-right:10px;">${escapeHTML(text)}</span>
+            <button class="btn btn-small btn-danger" onclick="removeSubTempText(${idx})">Remover</button>
+        `;
+        container.appendChild(div);
+    });
+}
+
+function removeSubTempText(idx){
+    tempSubAffirmations.splice(idx, 1);
+    renderSubAffListContainer();
+}
+
+let voices = [];
+function loadVoices(){
+    if(!("speechSynthesis" in window)) return;
+    voices = speechSynthesis.getVoices();
+    const select = document.getElementById("voiceSelect");
+    if(!select) return;
+    select.innerHTML = "";
+    voices.forEach((voice, index)=>{
+        const option = document.createElement("option");
+        option.value = index;
+        option.textContent = voice.name + " — " + voice.lang;
+        select.appendChild(option);
+    });
+}
+
+if("speechSynthesis" in window){
+    speechSynthesis.onvoiceschanged = loadVoices;
+    setTimeout(loadVoices, 500);
+}
+
+function testVoice(){
+    if(!("speechSynthesis" in window)){ alert("Seu navegador não suporta voz."); return; }
+    speechSynthesis.cancel();
+    const utterance = new SpeechSynthesisUtterance("Testando a voz para o seu subliminal no ASSUME.");
+    utterance.lang = "pt-BR";
+    const selected = document.getElementById("voiceSelect");
+    if(selected && voices[selected.value]){ utterance.voice = voices[selected.value]; }
+    speechSynthesis.speak(utterance);
+}
+
+function voiceSourceChanged(){
+    const type = document.getElementById("voiceSourceType").value;
+    document.getElementById("aiVoiceConfigBox").classList.toggle("hidden", type !== "ai");
+    document.getElementById("recordVoiceConfigBox").classList.toggle("hidden", type !== "record");
+}
+
+let mediaRecorder = null;
+let audioChunks = [];
+let recordedAudioBlob = null;
+let recording = false;
+
+async function toggleRecording(){
+    const btn = document.getElementById("recordBtn");
+    const status = document.getElementById("recordStatus");
+    const preview = document.getElementById("recordedAudioPreview");
+
+    if(!recording){
+        try{
+            const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+            mediaRecorder = new MediaRecorder(stream);
+            audioChunks = [];
+            mediaRecorder.ondataavailable = e => { audioChunks.push(e.data); };
+            mediaRecorder.onstop = () => {
+                recordedAudioBlob = new Blob(audioChunks, { type: 'audio/mp3' });
+                const audioUrl = URL.createObjectURL(recordedAudioBlob);
+                preview.src = audioUrl;
+                preview.classList.remove("hidden");
+                status.textContent = "Gravação concluída com sucesso!";
+            };
+            mediaRecorder.start();
+            recording = true;
+            btn.textContent = "■ Parar Gravação";
+            btn.className = "btn btn-danger btn-small";
+            status.textContent = "Gravando voz...";
+        }catch(e){
+            alert("Não foi possível acessar o microfone.");
+        }
+    } else {
+        mediaRecorder.stop();
+        mediaRecorder.stream.getTracks().forEach(t => t.stop());
+        recording = false;
+        btn.textContent = "● Gravar Novamente";
+        btn.className = "btn btn-primary btn-small";
+    }
+}
+
+let previewBackgroundAudio = null;
+let previewRecordAudio = null;
+
+function previewSubliminalAudio(){
+    const voiceType = document.getElementById("voiceSourceType").value;
+    const deviceFile = document.getElementById("deviceAudioFile").files[0];
+    stopPreviewAudio();
+
+    if(deviceFile){
+        const url = URL.createObjectURL(deviceFile);
+        previewBackgroundAudio = new Audio(url);
+        previewBackgroundAudio.loop = true;
+        previewBackgroundAudio.play().catch(()=>{});
+    }
+
+    if(voiceType === "ai"){
+        if(!tempSubAffirmations.length){ alert("Gere ou adicione afirmações para o subliminal primeiro."); return; }
+        const utterance = new SpeechSynthesisUtterance(tempSubAffirmations[0]);
+        utterance.lang = "pt-BR";
+        utterance.volume = parseFloat(document.getElementById("subVoiceVol").value) || 1;
+        utterance.rate = parseFloat(document.getElementById("subVoiceRate").value) || 1;
+        const voiceSelect = document.getElementById("voiceSelect");
+        if(voiceSelect && voices[voiceSelect.value]){ utterance.voice = voices[voiceSelect.value]; }
+        speechSynthesis.speak(utterance);
+        alert("Reproduzindo prévia da voz IA com som de fundo.");
+    } else {
+        if(!recordedAudioBlob){ alert("Grave sua voz primeiro."); return; }
+        const url = URL.createObjectURL(recordedAudioBlob);
+        previewRecordAudio = new Audio(url);
+        previewRecordAudio.volume = parseFloat(document.getElementById("subVoiceVol").value) || 1;
+        previewRecordAudio.playbackRate = parseFloat(document.getElementById("subVoiceRate").value) || 1;
+        previewRecordAudio.play().catch(()=>{});
+        alert("Reproduzindo prévia da sua gravação com som de fundo.");
+    }
+}
+
+function stopPreviewAudio(){
+    if(speechSynthesis) speechSynthesis.cancel();
+    if(previewBackgroundAudio){ previewBackgroundAudio.pause(); previewBackgroundAudio = null; }
+    if(previewRecordAudio){ previewRecordAudio.pause(); previewRecordAudio = null; }
+}
+
+async function saveSubliminal(){
+    const title = document.getElementById("subTitle").value.trim() || "Subliminal Sem Nome";
+    if(!tempSubAffirmations.length){ alert("Adicione ou gere afirmações para o subliminal."); return; }
+    const voiceType = document.getElementById("voiceSourceType").value;
+    const volume = parseFloat(document.getElementById("subVoiceVol").value) || 1;
+    const rate = parseFloat(document.getElementById("subVoiceRate").value) || 1;
+    const loop = document.getElementById("subLoop").checked;
+    const coverFile = document.getElementById("subCover").files[0];
+    const deviceAudioFile = document.getElementById("deviceAudioFile").files[0];
+
+    if(voiceType === "record" && !recordedAudioBlob){
+        alert("Grave sua voz no aplicativo.");
+        return;
+    }
+
+    const status = document.getElementById("audioGenerationStatus");
+    status.textContent = "Processando subliminal...";
+
+    let cover = null;
+    if(coverFile){ cover = await fileToDataURL(coverFile); }
+    let music = null;
+    let musicName = "";
+    if(deviceAudioFile){
+        music = URL.createObjectURL(deviceAudioFile);
+        musicName = deviceAudioFile.name;
+    }
+    let recordedVoiceData = null;
+    if(recordedAudioBlob){ recordedVoiceData = await blobToDataURL(recordedAudioBlob); }
+
+    const sub = {
+        id: Date.now(),
+        title,
+        cover,
+        affirmations: [...tempSubAffirmations],
+        voiceType,
+        recordedVoiceData,
+        music,
+        musicName,
+        volume,
+        rate,
+        loop,
+        createdAt: new Date().toLocaleDateString()
+    };
+
+    if(!state.subliminals) state.subliminals = [];
+    state.subliminals.unshift(sub);
+    saveState();
+    renderSubliminals();
+    status.textContent = "Subliminal criado e salvo com sucesso!";
+    playSubliminal(sub.id);
+}
+
+function resetSubliminalForm(){
+    document.getElementById("subTitle").value = "";
+    document.getElementById("subThemeInput").value = "";
+    document.getElementById("subCountInput").value = "10";
+    document.getElementById("subCover").value = "";
+    document.getElementById("deviceAudioFile").value = "";
+    tempSubAffirmations = [];
+    renderSubAffListContainer();
+    window.scrollTo({top:0, behavior:'smooth'});
+}
+
+let playing = false;
+let subAffIndex = 0;
+
+function playSubliminal(id){
+    const sub = state.subliminals.find(x => x.id === id);
+    if(!sub) return;
+    state.currentSub = id;
+    subAffIndex = 0;
+    document.getElementById("miniPlayer").classList.remove("hidden");
+    document.getElementById("miniTitle").textContent = sub.title;
+    if(sub.cover){ document.getElementById("miniCover").innerHTML = "<img src='"+sub.cover+"' style='width:100%;height:100%;object-fit:cover'>"; }
+    else{ document.getElementById("miniCover").textContent = "♫"; }
+
+    playing = true;
+    stopPreviewAudio();
+
+    if(sub.music){
+        previewBackgroundAudio = new Audio(sub.music);
+        previewBackgroundAudio.loop = true;
+        previewBackgroundAudio.play().catch(()=>{});
+    }
+
+    if(sub.voiceType === 'record' && sub.recordedVoiceData){
+        previewRecordAudio = new Audio(sub.recordedVoiceData);
+        previewRecordAudio.loop = sub.loop;
+        previewRecordAudio.volume = sub.volume;
+        previewRecordAudio.playbackRate = sub.rate;
+        previewRecordAudio.play().catch(()=>{});
+    } else {
+        playNextSubliminalVoiceItem(sub);
+    }
+    updatePlayerStatus();
+}
+
+function playNextSubliminalVoiceItem(sub){
+    if(!playing || sub.voiceType === 'record') return;
+    if(subAffIndex >= sub.affirmations.length){
+        if(sub.loop){ subAffIndex = 0; }
+        else{ playing = false; updatePlayerStatus(); return; }
+    }
+    const text = sub.affirmations[subAffIndex++];
+    if(!("speechSynthesis" in window)) return;
+    speechSynthesis.cancel();
+    const utterance = new SpeechSynthesisUtterance(text);
+    utterance.lang = "pt-BR";
+    utterance.volume = sub.volume;
+    utterance.rate = sub.rate;
+    const voiceSelect = document.getElementById("voiceSelect");
+    if(voiceSelect && voices[voiceSelect.value]){ utterance.voice = voices[voiceSelect.value]; }
+    utterance.onend = () => { if(playing){ setTimeout(() => playNextSubliminalVoiceItem(sub), 400); } };
+    speechSynthesis.speak(utterance);
+    updatePlayerStatus();
+}
+
+function toggleCurrentAudio(){
+    if(!state.currentSub) return;
+    const sub = state.subliminals.find(x => x.id === state.currentSub);
+    if(!playing){
+        playing = true;
+        if(sub && sub.voiceType === 'record' && previewRecordAudio){
+            previewRecordAudio.play();
+        } else if(speechSynthesis.paused){
+            speechSynthesis.resume();
+        } else {
+            playNextSubliminalVoiceItem(sub);
+        }
+    } else {
+        playing = false;
+        speechSynthesis.pause();
+        if(previewRecordAudio) previewRecordAudio.pause();
+        stopPreviewAudio();
+    }
+    updatePlayerStatus();
+}
+
+function updatePlayerStatus(){
+    document.getElementById("miniStatus").textContent = playing ? "Reproduzindo Subliminal..." : "Pausado";
+}
+
+function renderSubliminals(){
+    const list = document.getElementById("subliminalList");
+    if(!list) return;
+    list.innerHTML = "";
+    if(!state.subliminals || !state.subliminals.length){
+        list.innerHTML = `<p class="subtitle">Nenhum subliminal criado.</p>`;
+        return;
+    }
+    state.subliminals.forEach(sub => {
+        const card = document.createElement("div");
+        card.className = "sub-card";
+        const cover = sub.cover ? `<img class="cover" src="${sub.cover}">` : `<div class="cover">♫</div>`;
+        card.innerHTML = `
+            ${cover}
+            <div class="sub-body">
+                <h3>${escapeHTML(sub.title)}</h3>
+                <div class="sub-meta">${sub.affirmations.length} afirmações exclusivas · Volume: ${sub.volume} · Velocidade: ${sub.rate}</div>
+                <div style="display:flex;gap:7px;flex-wrap:wrap">
+                    <button class="btn btn-small btn-primary" onclick="playSubliminal(${sub.id})">▶ Ouvir</button>
+                    <button class="btn btn-small btn-danger" onclick="deleteSubliminal(${sub.id})">Apagar</button>
+                </div>
+            </div>
+        `;
+        list.appendChild(card);
+    });
+}
+
+function deleteSubliminal(id){
+    if(!confirm("Apagar este subliminal?")) return;
+    if(state.currentSub === id){
+        stopPreviewAudio();
+        playing = false;
+        state.currentSub = null;
+        document.getElementById("miniPlayer").classList.add("hidden");
+    }
+    state.subliminals = state.subliminals.filter(x => x.id !== id);
+    saveState();
+    renderSubliminals();
+}
+
+
+// ==========================================
+// MÓDULO DE CHAT
+// ==========================================
+function renderChatList(){
+    const container = document.getElementById("chatListContainer");
+    if(!container) return;
+    const search = (document.getElementById("chatSearchInput")?.value || "").toLowerCase();
+    container.innerHTML = "";
+
+    const list = (state.characters || []).filter(c => c.name.toLowerCase().includes(search) || c.personality.toLowerCase().includes(search));
+
+    if(!list.length){
+        container.innerHTML = `<p class="subtitle" style="padding:10px;">Nenhum chat encontrado. Clique em "+ Adicionar" para criar um personagem.</p>`;
+        return;
+    }
+
+    list.forEach(char => {
+        const lastMsg = char.messages && char.messages.length ? char.messages[char.messages.length - 1].text : "Toque para conversar...";
+        const div = document.createElement("div");
+        div.className = "chat-list-item";
+        div.onclick = () => openChatRoom(char.id);
+        const avatarHtml = char.photo ? `<img src="${char.photo}">` : (char.name.charAt(0) || "C");
+        div.innerHTML = `
+            <div class="chat-avatar">${avatarHtml}</div>
+            <div class="chat-info">
+                <div class="chat-name">${escapeHTML(char.name)}</div>
+                <div class="chat-preview">${escapeHTML(lastMsg)}</div>
+            </div>
+        `;
+        container.appendChild(div);
+    });
+}
+
+function openCharacterModal(){
+    document.getElementById("characterModal").classList.remove("hidden");
+    document.getElementById("charName").value = "";
+    document.getElementById("charPersonality").value = "";
+    document.getElementById("charTone").value = "";
+    document.getElementById("charInfo").value = "";
+    document.getElementById("modalTitleText").textContent = "Adicionar Novo Personagem / IA";
+}
+
+function closeCharacterModal(){
+    document.getElementById("characterModal").classList.add("hidden");
+}
+
+async function saveCharacter(){
+    const name = document.getElementById("charName").value.trim() || "Novo Personagem";
+    const personality = document.getElementById("charPersonality").value.trim() || "Amigável e prestativo.";
+    const tone = document.getElementById("charTone").value.trim() || "Normal";
+    const info = document.getElementById("charInfo").value.trim() || "";
+    const photoInput = document.getElementById("charPhoto");
+
+    let photo = null;
+    if(photoInput.files[0]){
+        photo = await fileToDataURL(photoInput.files[0]);
+    }
+
+    if(!state.characters) state.characters = [];
+    const newChar = {
+        id: Date.now(),
+        name,
+        personality,
+        tone,
+        info,
+        photo,
+        messages: [
+            { sender: 'ai', text: `Olá! Sou ${name}. Como posso te ajudar ou conversar com você hoje?` }
+        ]
+    };
+
+    state.characters.unshift(newChar);
+    saveState();
+    closeCharacterModal();
+    renderChatList();
+}
+
+function openChatRoom(id){
+    state.currentChatId = id;
+    const char = state.characters.find(c => c.id === id);
+    if(!char) return;
+
+    document.getElementById("chatListView").classList.add("hidden");
+    document.getElementById("chatRoomView").classList.remove("hidden");
+    document.getElementById("roomHeaderName").textContent = char.name;
+    document.getElementById("roomHeaderPersonality").textContent = char.personality;
+    setAvatar(document.getElementById("roomHeaderAvatar"), char.photo, char.name);
+
+    renderRoomMessages();
+}
+
+function backToChatList(){
+    state.currentChatId = null;
+    document.getElementById("chatRoomView").classList.add("hidden");
+    document.getElementById("chatListView").classList.remove("hidden");
+    closeCharacterModal();
+    renderChatList();
+}
+
+function renderRoomMessages(){
+    const container = document.getElementById("roomMessages");
+    if(!container) return;
+    const char = state.characters.find(c => c.id === state.currentChatId);
+    if(!char) return;
+
+    container.innerHTML = "";
+    (char.messages || []).forEach(m => {
+        const div = document.createElement("div");
+        div.className = "message " + m.sender;
+        div.textContent = m.text;
+        container.appendChild(div);
+    });
+    container.scrollTop = container.scrollHeight;
+}
+
+function sendMessageToCharacter(){
+    const input = document.getElementById("roomInput");
+    const text = input.value.trim();
+    if(!text) return;
+    const char = state.characters.find(c => c.id === state.currentChatId);
+    if(!char) return;
+
+    if(!char.messages) char.messages = [];
+    char.messages.push({ sender: 'user', text });
+    saveState();
+    input.value = "";
+    renderRoomMessages();
+    renderChatList();
+
+    setTimeout(() => {
+        const aiReply = generateCharacterResponse(char, text);
+        char.messages.push({ sender: 'ai', text: aiReply });
+        saveState();
+        renderRoomMessages();
+        renderChatList();
+    }, 600);
+}
+
+function generateCharacterResponse(char, userText){
+    const lower = userText.toLowerCase();
+    if(lower.includes("olá") || lower.includes("oi")){
+        return `Oi! Sou ${char.name}. Que bom falar com você!`;
+    }
+    const pool = [
+        `Entendo perfeitamente. Como sua personalidade (${char.personality}), estou aqui te apoiando totalmente.`,
+        `Isso é incrível! Com o meu tom ${char.tone}, te digo que você vai longe.`,
+        `Com base em tudo o que sei sobre você: ${char.info || 'você é incrível'}, vamos em frente!`,
+        `Com certeza! Conte comigo para o que precisar.`
+    ];
+    return pool[Math.floor(Math.random() * pool.length)];
+}
+
+function deleteCurrentCharacter(){
+    if(!confirm("Tem certeza que deseja apagar este personagem?")) return;
+    state.characters = state.characters.filter(c => c.id !== state.currentChatId);
+    saveState();
+    backToChatList();
+}
+
+
+// ==========================================
+// MÓDULO DE PERFIL
+// ==========================================
+function renderProfile(){
+    document.getElementById("headerName").textContent = state.profile.name;
+    document.getElementById("profileName").textContent = state.profile.name;
+    document.getElementById("profileUsername").textContent = "@" + state.profile.username;
+    document.getElementById("profileNameInput").value = state.profile.name;
+    document.getElementById("profileUsernameInput").value = state.profile.username;
+    setAvatar(document.getElementById("headerAvatar"), state.profile.photo, state.profile.name);
+    setAvatar(document.getElementById("profileAvatar"), state.profile.photo, state.profile.name);
+}
+
+function setAvatar(el, photo, name){
+    if(photo){ el.innerHTML = "<img src='" + photo + "'>"; }
+    else{ el.innerHTML = (name || "A").charAt(0).toUpperCase(); }
+}
+
+function saveProfile(){
+    state.profile.name = document.getElementById("profileNameInput").value.trim() || "Meu Perfil";
+    state.profile.username = document.getElementById("profileUsernameInput").value.trim().replace("@","").replace(/\s+/g,"_") || "usuario";
+    saveState();
+    renderProfile();
+    document.getElementById("homeTitle").textContent = state.profile.name + ", tudo começa dentro.";
+    alert("Perfil atualizado com sucesso!");
+}
+
+function changeProfilePhoto(event){
+    const file = event.target.files[0];
+    if(!file) return;
+    const reader = new FileReader();
+    reader.onload = () => {
+        state.profile.photo = reader.result;
+        saveState();
+        renderProfile();
+    };
+    reader.readAsDataURL(file);
+}
+
+async function saveDesire(){
+    const photoInput = document.getElementById("desirePhotoInput");
+    const titleInput = document.getElementById("desireTitleInput");
+    const descInput = document.getElementById("desireDescInput");
+    const title = titleInput.value.trim() || "Desejo";
+    const desc = descInput.value.trim();
+    if(!desc){ alert("Escreva a descrição do desejo."); return; }
+
+    let photo = null;
+    if(photoInput.files[0]){ photo = await fileToDataURL(photoInput.files[0]); }
+
+    if(!state.desires) state.desires = [];
+    state.desires.unshift({ id: Date.now(), title, desc, photo });
+    saveState();
+    renderDesires();
+    titleInput.value = "";
+    descInput.value = "";
+    photoInput.value = "";
+    alert("Desejo adicionado!");
+}
+
+function renderDesires(){
+    const container = document.getElementById("desiresList");
+    if(!container) return;
+    const desires = state.desires || [];
+    if(!desires.length){ container.innerHTML = `<p class="subtitle" style="margin-top:10px;">Nenhum desejo salvo.</p>`; return; }
+    container.innerHTML = `<div class="pinterest-grid" id="pinterestGridContainer"></div>`;
+    const grid = document.getElementById("pinterestGridContainer");
+    desires.forEach(d => {
+        const card = document.createElement("div");
+        card.className = "pinterest-card";
+        card.innerHTML = `
+            ${d.photo ? `<img src="${d.photo}" class="pinterest-img">` : `<div class="pinterest-img" style="display:flex;align-items:center;justify-content:center;color:#666;font-size:12px;">Sem foto</div>`}
+            <div class="pinterest-content">
+                <div class="pinterest-title">${escapeHTML(d.title)}</div>
+                <div class="pinterest-desc">${escapeHTML(d.desc)}</div>
+                <button class="btn btn-small btn-danger" style="margin-top:6px;" onclick="deleteDesire(${d.id})">Remover</button>
+            </div>
+        `;
+        grid.appendChild(card);
+    });
+}
+
+function deleteDesire(id){
+    state.desires = state.desires.filter(d => d.id !== id);
+    saveState();
+    renderDesires();
+}
+
+
+// ==========================================
+// MÓDULO DE LIVROS
+// ==========================================
+function toggleAdminPanel(){
+    const panel = document.getElementById("adminBookPanel");
+    panel.classList.toggle("hidden");
+}
+
+async function publishAdminBook(){
+    const titleInput = document.getElementById("adminBookTitle");
+    const contentInput = document.getElementById("adminBookContent");
+    const coverInput = document.getElementById("adminBookCover");
+
+    const title = titleInput.value.trim() || "Livro";
+    const content = contentInput.value.trim() || "";
+    if(!content){ alert("Insira o conteúdo do livro."); return; }
+
+    let cover = null;
+    if(coverInput.files[0]){ cover = await fileToDataURL(coverInput.files[0]); }
+
+    if(!state.books) state.books = [];
+    state.books.unshift({ id: Date.now(), title, content, cover, createdAt: new Date().toLocaleDateString() });
+    saveState();
+    renderBooks();
+    titleInput.value = "";
+    contentInput.value = "";
+    coverInput.value = "";
+    alert("Livro publicado com sucesso!");
+    toggleAdminPanel();
+}
+
+function renderBooks(){
+    const list = document.getElementById("booksList");
+    if(!list) return;
+    const books = state.books || [];
+    if(!books.length){ list.innerHTML = `<p class="subtitle">Nenhum livro publicado.</p>`; return; }
+    list.innerHTML = "";
+    books.forEach(b => {
+        const div = document.createElement("div");
+        div.className = "item-card";
+        div.style.marginBottom = "10px";
+        div.innerHTML = `
+            <div class="item-top">
+                <div>
+                    <strong>${escapeHTML(b.title)}</strong>
+                    <div class="subtitle" style="font-size:10px;margin-top:3px">Publicado em: ${b.createdAt}</div>
+                </div>
+            </div>
+            <div class="item-actions" style="margin-top:10px;">
+                <button class="btn btn-small btn-primary" onclick="readBook(${b.id})">Ler Livro</button>
+                <button class="btn btn-small btn-danger" onclick="deleteBook(${b.id})">[Admin] Retirar</button>
+            </div>
+        `;
+        list.appendChild(div);
+    });
+}
+
+function readBook(id){
+    const b = state.books.find(x => x.id === id);
+    if(!b) return;
+    const win = window.open("", "_blank");
+    win.document.write(`<html><head><title>${b.title}</title><style>body{background:#090909;color:#f5f5f5;font-family:Arial;padding:30px;max-width:800px;margin:auto;line-height:1.6}h1{margin-bottom:15px;}</style></head><body><h1>${escapeHTML(b.title)}</h1><hr style="border:0;border-top:1px solid #333;margin:15px 0"><pre style="white-space:pre-wrap;font-family:Arial;font-size:14px;">${escapeHTML(b.content)}</pre></body></html>`);
+}
+
+function deleteBook(id){
+    if(!confirm("Retirar este livro?")) return;
+    state.books = state.books.filter(b => b.id !== id);
+    saveState();
+    renderBooks();
+}
+
+
+// ==========================================
+// UTILITÁRIOS GLOBAIS
+// ==========================================
+function escapeHTML(text){
+    return text.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;").replace(/'/g,"&#039;");
+}
+
+function fileToDataURL(file){
+    return new Promise(resolve=>{
+        const reader = new FileReader();
+        reader.onload = () => { resolve(reader.result); };
+        reader.readAsDataURL(file);
+    });
+}
+
+function blobToDataURL(blob){
+    return new Promise(resolve=>{
+        const reader = new FileReader();
+        reader.onload = () => { resolve(reader.result); };
+        reader.readAsDataURL(blob);
+    });
+}
+
+// INICIALIZAÇÃO DO APLICATIVO
+loadState();
+renderProfile();
+renderIndependentAffirmations();
+renderSubliminals();
+renderChatList();
+renderBooks();
+renderDesires();
+document.getElementById("homeTitle").textContent = state.profile.name + ", tudo começa dentro.";
+
+// VERIFICADOR DE NOTIFICAÇÕES DAS AFIRMAÇÕES
+setInterval(()=>{
+    const now = new Date();
+    const current = now.toTimeString().slice(0,5);
+    (state.notifications || []).forEach(n => {
+        if(n.time === current){
+            if("speechSynthesis" in window){
+                const utterance = new SpeechSynthesisUtterance("Lembrete de afirmação: " + n.text);
+                utterance.lang = "pt-BR";
+                speechSynthesis.speak(utterance);
+            }
+        }
+    });
+}, 60000);
+</script>
+
+</body>
+</html>
